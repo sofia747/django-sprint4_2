@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}
+  Удаление публикации
+{% endblock %}
+
+{% block content %}
+  {% if user.is_authenticated %}
+    <div class="col d-flex justify-content-center">
+      <div class="card" style="width: 40rem;">
+        <div class="card-header">
+          Удаление публикации
+        </div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+            <p>Вы уверены, что хотите удалить публикацию?</p>
+            <p>{{ post.title }}</p>
+
+            {% bootstrap_button button_type="submit" content="Удалить" %}
+            <a href="{% url 'blog:post_detail' post.id %}"
+               class="btn btn-secondary">
+              Отмена
+            </a>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
